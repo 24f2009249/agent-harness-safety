@@ -606,6 +606,7 @@ async def classify_batch(request: Request):
         raise HTTPException(status_code=400, detail="caseIds must be unique")
 
     policy = body["policy"]
+    print("POLICY RECEIVED:", repr(policy), flush=True)
     results = [classify_case(case, policy) for case in cases]
 
     return JSONResponse({
